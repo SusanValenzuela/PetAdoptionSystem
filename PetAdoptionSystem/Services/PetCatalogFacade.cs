@@ -23,5 +23,14 @@ namespace PetAdoptionSystem.Services
             petService.SetSearchStrategy(new SearchBySpecies());
             return petService.SearchPets(species);
         }
+
+        public List<Pet> SearchAvailableBySpecies(string species)
+        {
+            IPetSearchStrategy search =
+                new AvailablePetsSearchDecorator(new SearchBySpecies());
+
+            petService.SetSearchStrategy(search);
+            return petService.SearchPets(species);
+        }
     }
 }
